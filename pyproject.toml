@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e1"
+version = "1"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain",
+    "langchain-anthropic",
+    "langchain-core",
+    "langgraph",
+    "python-dotenv",
+    "pydantic",
+    "pandas",
+    "ipython"
+]

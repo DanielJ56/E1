@@ -1,0 +1,8 @@
+langchain
+langchain-anthropic
+langchain-core
+langgraph
+python-dotenv
+pydantic
+pandas
+ipython

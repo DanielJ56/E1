@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: e1
+Version: 1
+Requires-Python: >=3.10
+Requires-Dist: langchain
+Requires-Dist: langchain-anthropic
+Requires-Dist: langchain-core
+Requires-Dist: langgraph
+Requires-Dist: python-dotenv
+Requires-Dist: pydantic
+Requires-Dist: pandas
+Requires-Dist: ipython
