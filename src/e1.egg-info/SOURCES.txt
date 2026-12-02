@@ -1,11 +1,11 @@
 pyproject.toml
-src/derm_mas/agents.py
-src/derm_mas/config.py
-src/derm_mas/mas_graph.py
-src/derm_mas/utils.py
 src/e1.egg-info/PKG-INFO
 src/e1.egg-info/SOURCES.txt
 src/e1.egg-info/dependency_links.txt
 src/e1.egg-info/requires.txt
 src/e1.egg-info/top_level.txt
 src/mas_env/mas.py
+src/vt_mas/agents.py
+src/vt_mas/config.py
+src/vt_mas/mas_graph.py
+src/vt_mas/utils.py
