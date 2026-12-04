@@ -6,3 +6,6 @@ python-dotenv
 pydantic
 pandas
 ipython
+
+[test]
+pytest

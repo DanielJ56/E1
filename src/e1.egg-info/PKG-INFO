@@ -10,3 +10,5 @@ Requires-Dist: python-dotenv
 Requires-Dist: pydantic
 Requires-Dist: pandas
 Requires-Dist: ipython
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
