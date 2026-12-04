@@ -37,8 +37,7 @@ def deliberator_agent(state):
             tools=[{"type": config.web_search, "name": "web_search", "max_uses": 3}]
     )
 
-    #What's the difference between the agent thinking and talking to others beside the prompt containing
-    #conversation details?
+    
     response_private = agent.invoke({"messages": message_list})
     response_public = agent.invoke({"messages": message_list}) 
     deliberator_public_response = HumanMessage(

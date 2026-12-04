@@ -6,3 +6,7 @@ venv/
 images/
 .claude/
 .env
+
+
+data\cleaning\scin\scin_data_raw.csv
+results.xlsx

@@ -14,7 +14,8 @@ dependencies = [
     "python-dotenv",
     "pydantic",
     "pandas",
-    "ipython"
+    "ipython",
+    "openpyxl"
 ]
 
 [project.optional-dependencies]

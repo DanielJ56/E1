@@ -39,7 +39,6 @@ def fan_router(state):
             id=i,
             round = state.graph_round,
             private= state.graph_private[i],
-            #Should public be a list of current round messages or a dict of everything?
             public= state.graph_public
         )
         
