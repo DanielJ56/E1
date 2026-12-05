@@ -46,7 +46,8 @@ for filename in os.listdir(folder):
             "image_b64": image_data
         }
     )
-
+    #--------------AI------------#
+    #TODO review
     # Public sheet: one row per image, one column per speaker + round
     public_row = {"image": filename, "text": prompt}
     for msgs in result["graph_public"].values():
@@ -65,7 +66,7 @@ with pd.ExcelWriter("results.xlsx") as writer:
     pd.DataFrame(public_rows).to_excel(writer, sheet_name="Public", index=False)
     for agent_id in sorted(agent_rows):
         pd.DataFrame(agent_rows[agent_id]).to_excel(writer, sheet_name=f"Agent {agent_id}", index=False)
-
+#--------------END--------------#
 
 
 """
