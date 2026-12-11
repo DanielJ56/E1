@@ -51,7 +51,7 @@ def set_perspective(message_list,pers):
     return message_list
 
 class schema(BaseModel):
-    case_findings: str = Field(description="Description of medical reasoning of the information given")
+    case_findings: str = Field(description="Description of medical reasoning, citing evidence for how you came to the answers.")
     top_diagnosis_confidence: int = Field(ge=0, le=100, description="The confidence that the top_diagnosis provided is correct, rated from 0 to 100, with 0 being a random guess and 100 being absolutely certain")
     top_3_diff: list[str] = Field(min_length=3, max_length=3, description="Your top 3 most likely skin conditions, order from most likely to least")
     top_diagnosis:str = Field(description="The single most likely diagnosis given the information available")

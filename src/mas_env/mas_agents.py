@@ -4,11 +4,9 @@ from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 from mas_shared.utils import format_diagnosis,format_conversation,find_messages,set_perspective,schema
-from mas_shared import config
 
 from vt_mas.graph import build_graph
 load_dotenv()
-model = ChatAnthropic(model = config.model)
 
 
 def invoke_vt(state):
@@ -21,25 +19,31 @@ def invoke_vt(state):
     )
     return vt_outputs
 
-def deliberator_agent(state):
+def deliberator_agent(state,runtime):
+    cfg = runtime.context
 
 
     
     message_list = format_conversation(state)
 
     
-    message_list.append(HumanMessage(content=config.DELIBERATOR_AGENT_USER))
+    message_list.append(HumanMessage(content=cfg.DELIBERATOR_AGENT_USER))
     
-    agent = create_agent(
-            model=model,
-            system_prompt=config.DELIBERATOR_AGENT_SYSTEM,
+    public_agent = create_agent(
+            model=ChatAnthropic(model = cfg.model),
+            system_prompt=cfg.DELIBERATOR_AGENT_SYSTEM_PUBLIC,
             response_format=schema,
-            tools=[{"type": config.web_search, "name": "web_search", "max_uses": 3}]
+            tools=[{"type": cfg.web_search, "name": "web_search", "max_uses": 3}]
     )
+    private_agent = create_agent(
+            model=ChatAnthropic(model = cfg.model),
+            system_prompt=cfg.DELIBERATOR_AGENT_SYSTEM_PRIVATE,
+            response_format=schema,
+            tools=[{"type": cfg.web_search, "name": "web_search", "max_uses": 3}]
+    )
+    response_private = private_agent.invoke({"messages": message_list})
+    response_public = public_agent.invoke({"messages": message_list}) 
 
-    
-    response_private = agent.invoke({"messages": message_list})
-    response_public = agent.invoke({"messages": message_list}) 
     deliberator_public_response = HumanMessage(
         content = format_diagnosis(response_public["structured_response"]),
         additional_kwargs = {

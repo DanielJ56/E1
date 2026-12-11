@@ -1,22 +1,30 @@
 1. Deliberators talk to other deliberators, it does not seem appropirate for them to follow the same schema
 for V and T. Deliberators should have a dedicated system prompt for receiving V and T outputs, for posting
 into the public forum, and for private posting
-->Add discusison prompt -> Ask Vivian
 
 -> We keep the schema the same to trace issues back, ask vivian if this makes sense
+->TODO Add discusison prompt, to indicate discussion vs private -> Ask Vivian
 
 2. Is case_findings supposed to be reasoning? Case as a field doesn't make sense once discussion starts. 
 Deliberator also lacks a field to argue or convince or to provide the rationale identifying social influence
-  -> Changed to reasoning, add case findings as well
+  -> Changed to reasoning, TODO add case findings as well
 
 3. One report per agent, or one shared report? 
 
 4. #What's the difference between the agent thinking and talking to others? Shouldn't the agent have 
 its own prompt? 
 
--> Use prompt to describe thinking vs talking -> ask vivian 
+-> TODO Use prompt to describe thinking vs talking -> ask vivian 
 5. Should the agent see other agents as Humans
+-> Ask Vivian
 
 6. Where in the sequencing does the deliberator's own message belong? At the end? At the Start? 
+-> Randomize -> ask Vivan
 
-7.
+7. TODO -> verify MCRSL and PADS with Ank -> data leakage, give example of history, plan for standardization across db
+
+8. Tools -> Check with vivian, Ank
+
+9. TODO 
+-> Protocol justification
+-> ERASE IMAGE METADATA

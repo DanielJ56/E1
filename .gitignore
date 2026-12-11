@@ -3,10 +3,9 @@ __pycache__/
 *$py.class
 
 venv/
-images/
 .claude/
 .env
 
-
-data\cleaning\scin\scin_data_raw.csv
+data/images/
 results.xlsx
+~$*

@@ -6,7 +6,7 @@ from pathlib import Path
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 PROMPTS_DIR = os.path.join(DATA_DIR, "prompts")
-IMAGES_DIR = os.path.join(DATA_DIR, "images")
+IMAGES_DIR = os.path.join(DATA_DIR, "images/scin")
 
 scin_data = os.path.join(SCRIPT_DIR, "scin_data_raw.csv")
 
