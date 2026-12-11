@@ -13,3 +13,56 @@ Stage 2 assessed the dermatologist MAS prior to the main experimental run of sta
 #### Stage 3: Consensus group discussion
 
 Stage 3 examines whether the number of deliberating agents changed how panelists revised their diagnosis and whether those revisions improved or reduced accuracy. Each dermatologist agent seated on a panel is referred to as a panelist, and each panel comprised one to four panelists and a chair. Stage 3 was run on all test-set disagreement cases and on a random sample of [N] test cases without disagreement, so that the effect of discussion could also be examined when panelists already agreed. Consensus panels are typically convened for cases in which independent impressions differ, and the disagreement cases therefore formed the primary analysis population
+
+## Run Locally
+
+Clone the project
+
+```bash
+  git clone https://github.com/DanielJ56/E1.git
+```
+
+Go to the project directory
+
+```bash
+  cd E1
+```
+Add your Anthropic API key in a `.env` file in the project root
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+Install dependencies
+
+```bash
+  pip install -e .
+```
+
+Add the datasets (not included in the repo)
+
+- Images → `data/images/scin/`, `data/images/pads/`, `data/images/mcrsl/`
+- SCIN metadata → `data/cleaning/scin/scin_data_raw.csv`
+- PADS metadata → `data/cleaning/pads/metadata.csv`
+- MCRSL tables → `data/cleaning/mcrsl/*.xlsx`
+
+Generate the clinical prompts
+
+```bash
+  python data/cleaning/scin/scin_text.py
+  python data/cleaning/pads/pads_text.py
+  python data/cleaning/mcrsl/mcrsl_text.py
+```
+
+Run an experiment
+
+```bash
+  python experiments/stage_1/run_stage_1.py
+  python experiments/stage_1/run_stage_1.py
+  python experiments/stage_1/run_stage_1.py
+```
+Run main to test discussion environment
+
+```bash
+  python main.py
+```
