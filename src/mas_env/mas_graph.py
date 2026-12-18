@@ -6,7 +6,7 @@ from langgraph.graph.message import add_messages
 from langgraph.types import Send
 
 from mas_env.mas_agents import *
-from mas_shared.utils import merge_threads
+from utils import merge_threads
 from typing import Annotated, Optional
 from pydantic import BaseModel, Field
 
@@ -18,7 +18,7 @@ class MessageState(BaseModel):
     graph_round: int = 0
     
     graph_public: Annotated[dict[int, list[AnyMessage]],merge_threads] = Field(default_factory=dict)
-    graph_private: Annotated[dict[int, list[AnyMessage]],merge_threads] = Field(default_factory=dict)
+    reports: dict[int, AnyMessage] = Field(default_factory=dict)
 
     user_prompt: str = ""
     image_b64: str = ""
@@ -27,7 +27,7 @@ class CustomState(BaseModel):
     id:int
     round: int
     
-    private: Annotated[list[AnyMessage],add_messages] = Field(default_factory=list)
+    report: Optional[AnyMessage] = None
     public: Annotated[dict[int, list[AnyMessage]],merge_threads] = Field(default_factory=dict)
 
 def fan_router(state):
@@ -38,7 +38,7 @@ def fan_router(state):
         custom_state = CustomState(
             id=i,
             round = state.graph_round,
-            private= state.graph_private[i],
+            report= state.reports[i],
             public= state.graph_public
         )
         

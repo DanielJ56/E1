@@ -26,5 +26,56 @@ its own prompt?
 8. Tools -> Check with vivian, Ank
 
 9. TODO 
--> Protocol justification
 -> ERASE IMAGE METADATA
+
+AWSTemplateFormatVersion: "2010-09-09"
+AWSTemplateFormatVersion: "2010-09-09"
+
+DECEMBER 12
+D: Standardization -> Combine mcrsl_prompts, pads_prompts, scin_prompts
+----
+D: Prompts -> How do others justifying their prompting methods? How should we structure the V and T prompts? Should the private and 
+public agent calls have different prompts? ANSWER: Probably going to add roles
+----
+D: Validation -> What datasets should we use for validation? What metrics should we use for comparison? What models should we compare against?
+----
+J: Tools -> What tools should we use?
+---
+J: General study design and manuscript writing -> How many times are we running each VT, deliberator for each stage etc?
+---
+J: AI message vs Human Message (User roles) -> When calling a an AI, do these roles have an impact on how it responds?
+----
+J: Human Review Reading -> What criteria are the reviews going to use to identify behaviors? What behaviors are they going categorize, 
+What are the categories they sort responses into? 
+---
+J: How are we deciding consensus in the panel? -> 
+------
+What rule for deciding when a free-text answer is correct are we using? -> ANSWER: Human reviewer consolidate list of 
+ambiguous equivalence, then two blinded reviewers from residency to attending level reconcile with a 
+third blinded reviewer agreeing
+
+
+---
+PARTIAL -> Combine private and public to one call and schema, so that reasoning and public out is linked. Change the prompt for
+private reasoning to be reflective. In public panels, consider providing the following: 
+  - how many panelists there are
+  - which round it is
+  - whether it's the final round
+  - what a good public post looks like
+----
+DONE -> randomize message_list order
+---
+Verify: - SCIN patients with several photos appear as several separate cases.
+---
+Temperature, general params and model seed -> What temperature should the model be at? What should the general params be at? Should we
+have a fixed seed for no variance or not?
+---
+Verify - Agents are rebuilt on every call
+---
+TODO -> - Nothing records token usage, latency, cost, search queries or which pages search returned.
+---
+TODO- > - Instead, each round, give the deliberator one user message containing a labelled transcript of the forum: "Dermatologist B wrote: … Dermatologist C wrote: …".
+User role should be like a moderator in the panel, adjust prompts accordinglys. The system prompt states that the other speakers are fellow panelists. It doesn't need to say whether they are human or AI. Whichever wording is chosen goes in the methods section and stays fixed for every run.
+---
+TODO -> Check on message_list
+
