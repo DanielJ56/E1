@@ -1,3 +1,0 @@
-mas_env
-mas_shared
-vt_mas

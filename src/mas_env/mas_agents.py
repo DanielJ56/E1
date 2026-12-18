@@ -1,3 +1,5 @@
+import json 
+from collections import defaultdict
 from langchain_anthropic import ChatAnthropic
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
@@ -65,3 +67,26 @@ def initialize_agents(state,runtime):
 
 def intermission_node(state):
     return {"graph_round":state.graph_round + 1}
+
+#---------Ai----------#
+def vote_node(state):
+    votes = defaultdict(int)
+    conf = defaultdict(list)
+    top_3 = defaultdict(int)
+
+    for m in state.graph_public[state.total_rounds]:
+        message = json.loads(m.content)
+        diagnosis = message["top_diagnosis"].strip().lower()
+        votes[diagnosis] += 1
+        conf[diagnosis].append(message["top_diagnosis_confidence"])
+        for rank, dx in enumerate(message["top_3_diff"]):
+            top_3[dx.strip().lower()] += 3 - rank
+
+    result = max(
+        votes,
+        key=lambda dx: (votes[dx], top_3[dx], sum(conf[dx]) / len(conf[dx]), dx),
+    )
+    return {"output": result}
+#--------------END-----------#
+        
+        

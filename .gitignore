@@ -1,11 +1,13 @@
 __pycache__/
 *.py[codz]
 *$py.class
+*.egg-info/
 
 venv/
 .claude/
 .env
 
+ui/
 data/images/
 results.xlsx
 ~$*

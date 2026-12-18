@@ -5,7 +5,6 @@ import operator
 import pandas as pd
 import config_stage_3 as cfg
 from mas_env import mas_graph
-...
 
 images = cfg.IMAGES_DIR
 clinical_path = cfg.SCIN_HX_DIR
@@ -32,6 +31,10 @@ for filename in os.listdir(images):
                 },
                 context=cfg
             )
+
+#TODO change this to a langsmith setup once data_pipeline is done.
+#Setup should use langsmith evaluator to produce answers and results
+
 
     #--------------AI------------#
     #TODO review

@@ -2,6 +2,9 @@ import os
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 IMAGES_DIR = os.path.join(ROOT_DIR, "test_image")
+#DATA_DIR = os.path.join(ROOT_DIR, "data/data.csv")
+#IMAGES_DIR = os.path.join(ROOT_DIR, "data/images")
+
 PADS_HX_DIR = os.path.join(ROOT_DIR, "data/prompts/pads_prompts.csv")
 MCRSL_HX_DIR = os.path.join(ROOT_DIR, "data/prompts/mcrsl_prompts.csv")
 SCIN_HX_DIR = os.path.join(ROOT_DIR, "data/prompts/scin_prompts.csv")

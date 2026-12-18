@@ -22,6 +22,7 @@ class MessageState(BaseModel):
 
     user_prompt: str = ""
     image_b64: str = ""
+    output: str = ""
 
 class CustomState(BaseModel):
     id:int
@@ -32,7 +33,7 @@ class CustomState(BaseModel):
 
 def fan_router(state):
     if (state.graph_round > state.total_rounds):
-        return END
+        return "vote"
     list_of_delibs = []
     for i in range(0,state.num_agents):
         custom_state = CustomState(
@@ -53,10 +54,12 @@ def build_graph():
     graph.add_node("deliberator",deliberator_agent)
     graph.add_node("inter_node",intermission_node)
     graph.add_node("init",initialize_agents)
+    graph.add_node("vote",vote_node)
 
     graph.add_edge(START,"init")
-    graph.add_conditional_edges('init',fan_router,["deliberator",END])
+    graph.add_conditional_edges('init',fan_router,["deliberator","vote"])
     graph.add_edge("deliberator","inter_node")
-    graph.add_conditional_edges('inter_node',fan_router,["deliberator",END])    
+    graph.add_conditional_edges('inter_node',fan_router,["deliberator","vote"]) 
+    graph.add_edge("vote",END)   
 
     return graph.compile()

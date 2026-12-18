@@ -58,8 +58,8 @@ Run an experiment
 
 ```bash
   python experiments/stage_1/run_stage_1.py
-  python experiments/stage_1/run_stage_1.py
-  python experiments/stage_1/run_stage_1.py
+  python experiments/stage_2/run_stage_2.py
+  python experiments/stage_3/run_stage_3.py
 ```
 Run main to test discussion environment
 
